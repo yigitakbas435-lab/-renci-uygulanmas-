@@ -204,7 +204,46 @@ const save=()=>{if(activeProfileId)localStorage.setItem(profileKey(STORE),JSON.s
 </script>
 
   <script>
-    document.querySelector('#sendFeedback').addEventListener('click',async()=>{const message=document.querySelector('#feedbackText').value.trim(),hint=document.querySelector('#feedbackHint'),button=document.querySelector('#sendFeedback');if(!message){hint.textContent='Lütfen önce önerini yaz.';return}button.disabled=true;button.textContent='Gönderiliyor…';hint.textContent='';try{const response=await fetch('https://formsubmit.co/ajax/yigitakbas435@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'EduPlan uygulaması - öneri / geri bildirim',message:message,profile:document.querySelector('#profileButton').textContent.trim()||'Belirtilmedi',_template:'table'})});const result=await response.json();if(response.ok&&result.success){hint.textContent='Önerin gönderildi! Gmail gelen kutuna ulaşması için FormSubmit ilk kullanımda e-posta doğrulaması isteyebilir.';document.querySelector('#feedbackText').value=''}else{hint.textContent='Gönderilemedi. Biraz sonra tekrar dene.'}}catch(error){hint.textContent='Bağlantı hatası. İnternetini kontrol edip tekrar dene.'}finally{button.disabled=false;button.textContent='Öneriyi gönder'}});
+    document.querySelector('#sendFeedback').addEventListener('click',async()=>{
+      const message=document.querySelector('#feedbackText').value.trim();
+      const hint=document.querySelector('#feedbackHint');
+      const button=document.querySelector('#sendFeedback');
+      if(!message){hint.textContent='Lütfen önce önerini yaz.';return}
+      button.disabled=true;button.textContent='Gönderiliyor…';hint.textContent='';
+      const profile=document.querySelector('#profileButton').textContent.trim()||'Belirtilmedi';
+      const payload={_subject:'EduPlan uygulaması - öneri / geri bildirim',message,profile,_template:'table'};
+      let timer;
+      try{
+        const response=await Promise.race([
+          fetch('https://formsubmit.co/ajax/yigitakbas435@gmail.com',{
+            method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+            body:JSON.stringify(payload),mode:'cors'
+          }),
+          new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),10000)})
+        ]);
+        clearTimeout(timer);
+        const result=await response.json();
+        if(response.ok&&result.success){
+          hint.textContent='Önerin gönderildi. FormSubmit ilk gönderimde e-posta doğrulaması isteyebilir.';
+          document.querySelector('#feedbackText').value='';
+        }else throw new Error('send-failed');
+      }catch(error){
+        clearTimeout(timer);
+        // CORS, tarayıcı kısıtlaması veya ağ hatasında standart HTML form gönderimi yedek yol.
+        const form=document.createElement('form');
+        form.method='POST';form.action='https://formsubmit.co/yigitakbas435@gmail.com';
+        form.target='_blank';form.acceptCharset='UTF-8';
+        Object.entries(payload).forEach(([name,value])=>{
+          const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.appendChild(input);
+        });
+        const next=document.createElement('input');next.type='hidden';next.name='_next';next.value=location.href.split('#')[0];form.appendChild(next);
+        document.body.appendChild(form);
+        form.submit();form.remove();
+        hint.textContent='Tarayıcı uyumluluk modu açıldı. Gönderim işlemi yeni sekmede devam edecek; FormSubmit ilk kullanımda e-posta doğrulaması isteyebilir.';
+      }finally{
+        button.disabled=false;button.textContent='Öneriyi gönder';
+      }
+    });
   </script>
 </body>
 </html>
