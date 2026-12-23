@@ -210,42 +210,50 @@ const save=()=>{if(activeProfileId)localStorage.setItem(profileKey(STORE),JSON.s
       const button=document.querySelector('#sendFeedback');
       if(!message){hint.textContent='Lütfen önce önerini yaz.';return}
       button.disabled=true;button.textContent='Gönderiliyor…';hint.textContent='';
-      const profile=document.querySelector('#profileButton').textContent.trim()||'Belirtilmedi';
-      const payload={_subject:'EduPlan uygulaması - öneri / geri bildirim',message,profile,_template:'table'};
+      const payload={_subject:'EduPlan uygulaması - öneri / geri bildirim',message,profile:document.querySelector('#profileButton').textContent.trim()||'Belirtilmedi',_template:'table'};
+      // Popup is opened immediately on click so browsers don't block it after async work.
+      const resultTab=window.open('about:blank','eduplan_feedback_result');
       let timer;
       try{
         const response=await Promise.race([
           fetch('https://formsubmit.co/ajax/yigitakbas435@gmail.com',{
             method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-            body:JSON.stringify(payload),mode:'cors'
+            body:JSON.stringify(payload)
           }),
-          new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),10000)})
+          new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),12000)})
         ]);
         clearTimeout(timer);
         const result=await response.json();
-        if(response.ok&&result.success){
-          hint.textContent='Önerin gönderildi. FormSubmit ilk gönderimde e-posta doğrulaması isteyebilir.';
+        const success=result.success===true||result.success==='true';
+        if(response.ok&&success){
+          if(resultTab)resultTab.close();
+          hint.textContent='FormSubmit kabul etti. İlk kullanımda e-posta adresine gelen “Activate Form” onayına tıklaman gerekir; onaydan sonra gönderiler e-postana ulaşır.';
           document.querySelector('#feedbackText').value='';
-        }else throw new Error('send-failed');
+        }else{
+          const detail=result.message||'FormSubmit gönderimi reddetti.';
+          hint.textContent='Gönderim başarısız: '+detail;
+          if(resultTab)resultTab.close();
+        }
       }catch(error){
         clearTimeout(timer);
-        // CORS, tarayıcı kısıtlaması veya ağ hatasında standart HTML form gönderimi yedek yol.
-        const form=document.createElement('form');
-        form.method='POST';form.action='https://formsubmit.co/yigitakbas435@gmail.com';
-        form.target='_blank';form.acceptCharset='UTF-8';
-        Object.entries(payload).forEach(([name,value])=>{
-          const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.appendChild(input);
-        });
-        const next=document.createElement('input');next.type='hidden';next.name='_next';next.value=location.href.split('#')[0];form.appendChild(next);
-        document.body.appendChild(form);
-        form.submit();form.remove();
-        hint.textContent='Tarayıcı uyumluluk modu açıldı. Gönderim işlemi yeni sekmede devam edecek; FormSubmit ilk kullanımda e-posta doğrulaması isteyebilir.';
+        // AJAX/network/CORS failure: send through FormSubmit's standard HTML POST endpoint.
+        if(resultTab){
+          const form=document.createElement('form');
+          form.method='POST';form.action='https://formsubmit.co/yigitakbas435@gmail.com';
+          form.target='eduplan_feedback_result';
+          Object.entries(payload).forEach(([name,value])=>{
+            const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.appendChild(input);
+          });
+          document.body.appendChild(form);form.submit();form.remove();
+          hint.textContent='Tarayıcıdaki AJAX bağlantısı başarısız oldu; standart form yeni sekmede açıldı. Oradaki FormSubmit mesajı gönderimin gerçek durumunu gösterecek. İlk kullanımda e-posta onayı gerekebilir.';
+        }else{
+          hint.textContent='Tarayıcı yeni sekme açmayı engelledi ve AJAX gönderimi başarısız oldu. Site izinlerinden açılır pencerelere izin verip tekrar dene.';
+        }
       }finally{
         button.disabled=false;button.textContent='Öneriyi gönder';
       }
     });
-  </script>
-</body>
+  </script></body>
 </html>
 
 
