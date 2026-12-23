@@ -30,10 +30,42 @@
     .cal-day.today{background:#e8edff;border:2px solid var(--blue);color:var(--blue);font-weight:800}.today-mark{display:block;color:var(--blue);font-size:7px;line-height:1.1;font-style:normal;font-weight:800}
     .ai-launch{font-size:17px;font-weight:850;letter-spacing:-.7px}.ai-suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}.ai-suggestions button{border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--blue);padding:6px 9px;font-size:10px;font-weight:650}
   </style>
+<style>
+  .device-switch{display:flex;align-items:center;gap:3px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:11px;flex-shrink:0}
+  .device-switch button{border:0;border-radius:8px;background:transparent;color:var(--muted);padding:8px 10px;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer}
+  .device-switch button.active{background:var(--surface);color:var(--blue);box-shadow:0 1px 5px #17233d12}
+  body[data-device="phone"] .wrap{max-width:560px}
+  body[data-device="tablet"] .wrap{max-width:900px}
+  body[data-device="desktop"] .wrap{max-width:1120px}
+  body[data-device="phone"] .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  body[data-device="phone"] .cards .card:last-child{grid-column:1/-1}
+  body[data-device="phone"] .card{min-width:0;padding:15px}
+  body[data-device="phone"] .amount{font-size:21px}
+  body[data-device="phone"] .card-note{font-size:10px;line-height:1.4}
+  body[data-device="phone"] .layout,body[data-device="phone"] .extras,body[data-device="phone"] .insights-grid{grid-template-columns:minmax(0,1fr)}
+  body[data-device="phone"] .panel{min-width:0;padding:16px}
+  body[data-device="phone"] .inline-form{flex-wrap:wrap}
+  body[data-device="phone"] .inline-form input{min-width:0;flex:1 1 calc(50% - 6px)}
+  body[data-device="phone"] .dialog{width:min(100%,520px);max-height:85dvh;overflow:auto}
+  body[data-device="tablet"] .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body[data-device="tablet"] .layout{grid-template-columns:minmax(0,1.25fr) minmax(260px,.9fr)}
+  @media(max-width:760px){
+    .top{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 12px}
+    .brand{min-width:0}.device-switch{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+    .device-switch button{padding:8px 2px;font-size:10px}
+    .top-tools{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+    .top-tools>*{max-width:100%;min-width:0}.top-tools .profile-btn{grid-column:1/-1;width:100%;max-width:none;padding:9px 11px;text-align:left;font-size:12px}
+    .month{min-width:0;width:100%}
+    .wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+    body[data-device="phone"] .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    body[data-device="phone"] .layout,body[data-device="phone"] .extras,body[data-device="phone"] .insights-grid{grid-template-columns:1fr}
+    body[data-device="tablet"] .layout{grid-template-columns:1fr}
+  }
+</style>
 </head>
 <body>
   <main class="wrap">
-    <header class="top"><div class="brand"><div class="logo" aria-hidden="true">₺</div><div><h1>Bütçe Hesaplama</h1><small>Kişisel bütçem</small></div></div><div class="top-tools"><button class="profile-btn" id="profileButton" type="button" aria-label="Profilleri yönet">👤 Profil</button><button class="theme-btn" id="viewToggle" type="button" aria-label="Ders planını aç">📚 Ders planı</button><button class="theme-btn" id="themeToggle" type="button" aria-label="Koyu temaya geç" aria-pressed="false">🌙 Koyu tema</button><input class="month" id="month" type="month" aria-label="Bütçe ayı"></div></header>
+    <header class="top"><div class="brand"><div class="logo" aria-hidden="true">₺</div><div><h1>Bütçe Hesaplama</h1><small>Kişisel bütçem</small></div></div><div class="device-switch" id="deviceSwitch" role="group" aria-label="Arayüz görünümü"><button type="button" data-device="phone" aria-pressed="false">📱 Telefon</button><button type="button" data-device="tablet" aria-pressed="false">▣ Tablet</button><button type="button" data-device="desktop" aria-pressed="false">▭ Bilgisayar</button></div><div class="top-tools"><button class="profile-btn" id="profileButton" type="button" aria-label="Profilleri yönet">👤 Profil</button><button class="theme-btn" id="viewToggle" type="button" aria-label="Ders planını aç">📚 Ders planı</button><button class="theme-btn" id="themeToggle" type="button" aria-label="Koyu temaya geç" aria-pressed="false">🌙 Koyu tema</button><input class="month" id="month" type="month" aria-label="Bütçe ayı"></div></header>
     <section id="budgetView">
     <section class="intro"><h2>Merhaba! 👋</h2><p>Harçlığını ve giderlerini takip et, paranı daha iyi planla.</p></section>
     <section class="cards" aria-label="Bütçe özeti">
@@ -104,6 +136,27 @@ const save=()=>{if(activeProfileId)localStorage.setItem(profileKey(STORE),JSON.s
     document.querySelector('#guideOpen').addEventListener('click',openGuide);
     document.querySelector('#aiForm').addEventListener('submit',event=>{event.preventDefault();event.stopImmediatePropagation();const input=document.querySelector('#aiInput'),question=input.value.trim();if(!question)return;const chatUrl=new URL('https://chatgpt.com/');chatUrl.searchParams.set('q',question);window.open(chatUrl.toString(),'_blank','noopener,noreferrer');addAiMessage('ChatGPT yeni sekmede açılıyor. Uygulama kayıtların bu mesaja eklenmedi.','bot');input.value='';},{capture:true});document.querySelectorAll('[data-ai-question]').forEach(button=>button.addEventListener('click',()=>{const input=document.querySelector('#aiInput');input.value=button.dataset.aiQuestion;input.focus()}));
   </script>
+<script>
+  (() => {
+    const group = document.getElementById('deviceSwitch');
+    if (!group) return;
+    const buttons = [...group.querySelectorAll('[data-device]')];
+    const detected = () => matchMedia('(max-width: 760px)').matches ? 'phone' : matchMedia('(max-width: 1100px)').matches ? 'tablet' : 'desktop';
+    let saved = '';
+    try { saved = localStorage.getItem('student-device-mode-v1') || ''; } catch (_) {}
+    const apply = (mode, persist = true) => {
+      document.body.dataset.device = mode;
+      buttons.forEach(button => {
+        const active = button.dataset.device === mode;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      if (persist) try { localStorage.setItem('student-device-mode-v1', mode); } catch (_) {}
+    };
+    apply(['phone','tablet','desktop'].includes(saved) ? saved : detected(), false);
+    buttons.forEach(button => button.addEventListener('click', () => apply(button.dataset.device)));
+  })();
+</script>
 </body>
 </html>
 
