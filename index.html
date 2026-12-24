@@ -289,7 +289,7 @@ const save=()=>{if(activeProfileId)localStorage.setItem(profileKey(STORE),JSON.s
     import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
     // Firebase Console > Project settings > Your apps > Web app bölümündeki config'i buraya yapıştır.
     // Örnek alanlar: apiKey, authDomain, projectId, storageBucket, messagingSenderId, appId.
-    const firebaseConfig={apiKey:'FIREBASE_API_KEY',authDomain:'YOUR_PROJECT.firebaseapp.com',projectId:'YOUR_PROJECT',storageBucket:'YOUR_PROJECT.appspot.com',messagingSenderId:'YOUR_SENDER_ID',appId:'YOUR_APP_ID'};
+    const firebaseConfig={apiKey:'AIzaSyB0Wabu5KkPenTWRisA7cfXHzRsrXhMA4Y',authDomain:'eduplan-5e2ea.firebaseapp.com',projectId:'eduplan-5e2ea',storageBucket:'eduplan-5e2ea.firebasestorage.app',messagingSenderId:'882352363079',appId:'1:882352363079:web:0789a436757c6b06438362',measurementId:'G-3L02Q4L6TX'};
     const configured=!Object.values(firebaseConfig).some(v=>String(v).includes('YOUR_')||v==='FIREBASE_API_KEY');
     const loginBtn=document.querySelector('#cloudLoginButton'),topBtn=document.querySelector('#cloudAccountButton'),logoutBtn=document.querySelector('#cloudLogoutButton'),status=document.querySelector('#cloudStatus');
     let auth=null,db=null,user=null,saveTimer=null,cloudBusy=false,cloudReady=false;
