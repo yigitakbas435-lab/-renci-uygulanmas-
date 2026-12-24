@@ -98,7 +98,7 @@
 </style>
 </head>
 <body>
-  <section class="welcome-screen" id="welcomeScreen" aria-label="EduPlan karşılama"><div class="welcome-box"><div class="edu-logo-mark" aria-hidden="true">EP</div><h2 id="welcomeTitle">EduPlan’a hoş geldin!</h2><p id="welcomeText">Derslerini, etkinliklerini ve bütçeni tek yerde planla.</p><button class="welcome-enter" id="welcomeEnter" type="button">Uygulamaya geç&nbsp; →</button></div></section>
+  <section class="welcome-screen" id="welcomeScreen" aria-label="EduPlan karşılama"><div class="welcome-box"><div class="edu-logo-mark" aria-hidden="true">EP</div><h2 id="welcomeTitle">EduPlan’a hoş geldin!</h2><p id="welcomeText">Derslerini, etkinliklerini ve bütçeni tek yerde planla.</p><button class="welcome-enter" id="welcomeEnter" type="button" onclick="document.getElementById('welcomeScreen').style.display='none';document.getElementById('welcomeScreen').setAttribute('aria-hidden','true');">Uygulamaya geç&nbsp; →</button></div></section>
   <main class="wrap">
     <header class="top"><div class="brand"><div class="logo" aria-hidden="true">EP</div><div><h1>EduPlan</h1><small>Öğrenci planlama ve bütçe</small></div></div><div class="top-tools"><button class="profile-btn" id="profileButton" type="button" aria-label="Profilleri yönet">👤 Profil</button><button class="theme-btn" id="viewToggle" type="button" aria-label="Ders planını aç">📚 Ders planı</button><button class="theme-btn settings-btn" id="settingsOpen" type="button" aria-label="Ayarları aç">⚙️ Ayarlar</button><label class="month-wrap" for="month"><span>Bütçe dönemi</span><input class="month" id="month" type="month" title="Bütçe kayıtlarını görmek istediğin ayı seç"></label></div></header>
     <section id="budgetView">
