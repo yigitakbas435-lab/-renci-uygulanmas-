@@ -286,3 +286,42 @@ const save=()=>{if(activeProfileId)localStorage.setItem(profileKey(STORE),JSON.s
 .top-tools .profile-btn{width:auto!important;max-width:180px!important;padding:9px 11px!important;text-align:center!important;font-size:12px!important;flex:0 0 auto}
 .settings-btn{flex:0 0 40px;margin-left:0!important}
 @media(max-width:760px){.top{align-items:center;flex-wrap:wrap}.top-tools{width:100%!important;flex:1 1 100%;justify-content:flex-end;gap:6px}.top-tools .profile-btn{max-width:45px!important;padding:7px!important;font-size:0!important}.top-tools .profile-btn::first-letter{font-size:17px}.month-wrap{display:flex!important;flex:1 1 auto;min-width:0;padding:5px 7px;gap:4px}.month-wrap span{display:none}.month-wrap .month{min-width:0;width:100%;font-size:11px;padding:4px 0}.settings-btn{flex:0 0 36px;width:36px;height:36px;margin-left:0!important;font-size:19px}}
+\n<style>\n
+/* EduPlan modern motion + native-app-like mobile polish */
+:root{--motion-fast:160ms;--motion-mid:240ms;--motion-slow:420ms;--ease-out:cubic-bezier(.2,.75,.25,1)}
+html{scroll-behavior:smooth;scroll-padding-top:18px;-webkit-text-size-adjust:100%}
+body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
+button,.month,.field input,.field select,.filters input,.filters select,.panel,.card,.logo,.icon,.mobile-nav button,.profile-option,.settings-menu button,.small-btn,.add-btn,.save,.theme-btn,.period-switch button,.type-switch button,.cal-day,.lesson-card,.goal-item,.compare-card{transition:transform var(--motion-fast) var(--ease-out),box-shadow var(--motion-mid) var(--ease-out),background-color var(--motion-mid) ease,border-color var(--motion-mid) ease,color var(--motion-mid) ease,opacity var(--motion-mid) ease}
+button{touch-action:manipulation}
+button:active,.small-btn:active,.add-btn:active,.save:active,.theme-btn:active,.profile-option:active,.mobile-nav button:active{transform:scale(.965)}
+.card,.panel{animation:edu-rise .48s var(--ease-out) both}
+.cards .card:nth-child(2){animation-delay:55ms}.cards .card:nth-child(3){animation-delay:110ms}
+.layout>.panel:nth-child(2){animation-delay:90ms}.extras>.panel:nth-child(2),.insights-grid>.panel:nth-child(2){animation-delay:70ms}
+.card:hover,.panel:hover{box-shadow:0 16px 38px #26365a12}
+.logo{position:relative;overflow:hidden}.logo:after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 35%,#ffffff88 50%,transparent 65%);transform:translateX(-80%);animation:edu-shine 5.8s ease-in-out infinite;pointer-events:none}
+.brand h1{letter-spacing:-.8px}
+.icon{box-shadow:inset 0 1px 0 #fff7}
+.row{transition:background var(--motion-fast) ease;padding-left:5px;padding-right:5px;border-radius:10px}.row:hover{background:var(--soft)}
+.cal-day:not(.blank):hover{transform:translateY(-2px);box-shadow:0 5px 14px #4263eb18}
+.fill,.chart-bar{transition:width .65s var(--ease-out)}
+.overlay{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);transition:opacity .22s ease}.overlay.open{animation:edu-fade .2s ease both}.dialog,.guide-dialog,.profile-dialog{animation:edu-pop .28s var(--ease-out) both}
+.mobile-nav button{position:relative;overflow:hidden;border-radius:14px}.mobile-nav button.active{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 18%,transparent)}.mobile-nav button.active span{transform:translateY(-1px)}.mobile-nav button span{transition:transform .2s var(--ease-out)}
+.ai-launch{transition:transform .2s var(--ease-out),box-shadow .2s ease}.ai-launch:active{transform:scale(.92)}.ai-chat{transform-origin:bottom right;animation:edu-pop .25s var(--ease-out) both}
+input,select{transition:border-color .2s ease,box-shadow .2s ease}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
+@keyframes edu-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes edu-pop{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes edu-fade{from{opacity:0}to{opacity:1}}
+@keyframes edu-shine{0%,72%,100%{transform:translateX(-80%)}85%{transform:translateX(80%)}}
+@media(max-width:760px){
+ body{background:var(--bg)}.wrap{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ .top{padding:9px 2px 14px}.brand{min-height:46px}.logo{width:42px;height:42px;border-radius:14px}.brand h1{font-size:18px}.brand small{font-size:10px}
+ .panel,.card{box-shadow:0 5px 18px #26365a0a;border-radius:16px}.panel{padding:16px}.card{padding:13px 10px}
+ .mobile-nav{padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -5px 24px #17233d0b}
+ .mobile-nav button{min-height:52px;font-size:11px}.mobile-nav button span{font-size:20px}
+ .ai-launch{box-shadow:0 10px 28px #4263eb45}
+ .dialog,.guide-dialog,.profile-dialog{border-radius:22px;padding:21px;box-shadow:0 22px 70px #14203d35}
+ .row{padding-left:3px;padding-right:3px}.add-btn,.small-btn,.save{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+\n</style>\n
