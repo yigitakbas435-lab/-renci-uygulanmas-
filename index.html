@@ -292,20 +292,20 @@ const save=()=>{if(activeProfileId)localStorage.setItem(profileKey(STORE),JSON.s
     const firebaseConfig={apiKey:'FIREBASE_API_KEY',authDomain:'YOUR_PROJECT.firebaseapp.com',projectId:'YOUR_PROJECT',storageBucket:'YOUR_PROJECT.appspot.com',messagingSenderId:'YOUR_SENDER_ID',appId:'YOUR_APP_ID'};
     const configured=!Object.values(firebaseConfig).some(v=>String(v).includes('YOUR_')||v==='FIREBASE_API_KEY');
     const loginBtn=document.querySelector('#cloudLoginButton'),topBtn=document.querySelector('#cloudAccountButton'),logoutBtn=document.querySelector('#cloudLogoutButton'),status=document.querySelector('#cloudStatus');
-    let auth=null,db=null,user=null,saveTimer=null,cloudBusy=false;
+    let auth=null,db=null,user=null,saveTimer=null,cloudBusy=false,cloudReady=false;
     function setStatus(msg){status.textContent=msg}
     if(!configured){setStatus('Google girişini etkinleştirmek için Firebase Web config kodu index.html içindeki firebaseConfig alanına eklenmeli.');loginBtn.addEventListener('click',()=>setStatus('Firebase projesinin Web config bilgileri henüz eklenmedi.'));topBtn.addEventListener('click',()=>document.querySelector('#profileButton').click());}
     else{
       const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
       async function cloudSave(){
-        if(!user||cloudBusy)return;
+        if(!user||!cloudReady||cloudBusy)return;
         try{await setDoc(doc(db,'users',user.uid,'eduplan','profileData'),{data:window.eduPlanCloudBridge.exportData(),updatedAt:serverTimestamp()});setStatus('Buluta kaydedildi: '+user.email)}
         catch(e){setStatus('Bulut kaydı başarısız: '+e.message)}
       }
       window.eduPlanCloudSave=()=>{if(!user)return;clearTimeout(saveTimer);saveTimer=setTimeout(cloudSave,900)};
-      loginBtn.addEventListener('click',async()=>{try{if(!user){const result=await signInWithPopup(auth,new GoogleAuthProvider());user=result.user}const ref=doc(db,'users',user.uid,'eduplan','profileData'),snap=await getDoc(ref);if(snap.exists()){const cloud=snap.data().data;if(confirm('Bu Google hesabındaki bulut profillerini bu cihaza yükleyelim mi? Cihazdaki mevcut yerel verinin yedeği alınacak.')){cloudBusy=true;window.eduPlanCloudBridge.importData(cloud);cloudBusy=false;setStatus('Bulut verileri yüklendi: '+user.email)}}else{await cloudSave();setStatus('Bu hesap için bulut profili oluşturuldu: '+user.email)}logoutBtn.hidden=false;loginBtn.textContent='Bulutu eşitle';topBtn.textContent='☁️ '+(user.displayName||user.email); }catch(e){cloudBusy=false;setStatus('Google giriş/eşitleme başarısız: '+e.message)}});
+      loginBtn.addEventListener('click',async()=>{try{if(!user){const result=await signInWithPopup(auth,new GoogleAuthProvider());user=result.user}const ref=doc(db,'users',user.uid,'eduplan','profileData'),snap=await getDoc(ref);if(snap.exists()){const cloud=snap.data().data;if(confirm('Bu Google hesabındaki bulut profillerini bu cihaza yükleyelim mi? Cihazdaki mevcut yerel verinin yedeği alınacak.')){cloudBusy=true;window.eduPlanCloudBridge.importData(cloud);cloudBusy=false;cloudReady=true;setStatus('Bulut verileri yüklendi: '+user.email)}else{cloudReady=false;setStatus('Bulut verisi yüklenmedi. Mevcut cihaz verisi buluta otomatik yazılmayacak; güvenli şekilde eşitlemek için tekrar giriş/eşitle seç.')}}else{cloudReady=true;await cloudSave();setStatus('Bu hesap için bulut profili oluşturuldu: '+user.email)}logoutBtn.hidden=false;loginBtn.textContent='Bulutu eşitle';topBtn.textContent='☁️ '+(user.displayName||user.email); }catch(e){cloudBusy=false;setStatus('Google giriş/eşitleme başarısız: '+e.message)}});
       logoutBtn.addEventListener('click',async()=>{try{await signOut(auth);user=null;logoutBtn.hidden=true;loginBtn.textContent='Google ile giriş / eşitle';topBtn.textContent='☁️ Google ile eşitle';setStatus('Google hesabından çıkış yapıldı. Bu cihazdaki yerel veriler korunuyor.')}catch(e){setStatus('Çıkış yapılamadı: '+e.message)}});
-      onAuthStateChanged(auth,u=>{user=u;if(u){logoutBtn.hidden=false;loginBtn.textContent='Bulutu eşitle';topBtn.textContent='☁️ '+(u.displayName||u.email);setStatus('Google hesabı bağlı: '+u.email+' — değişiklikler otomatik buluta kaydedilir.')}});
+      onAuthStateChanged(auth,u=>{user=u;if(u){logoutBtn.hidden=false;loginBtn.textContent='Bulutu eşitle';topBtn.textContent='☁️ '+(u.displayName||u.email);setStatus('Google hesabı tanındı: '+u.email+' — bulut verisini yüklemek için “Bulutu eşitle”ye bas.')}else{cloudReady=false}});
     }
   </script></body>
 </html>
