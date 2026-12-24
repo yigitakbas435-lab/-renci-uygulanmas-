@@ -162,6 +162,37 @@ body:has(#budgetView:target) #welen{display:none!important}.welcome-enter{displa
 
 .feedback-toggle{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:650;box-shadow:var(--shadow)}.feedback-panel{margin:0 0 12px!important}.feedback-panel[hidden]{display:none!important}.cards{gap:7px;margin-bottom:9px}.card{padding:10px 13px;border-radius:12px}.card-label{font-size:11px;gap:6px}.amount{font-size:19px;margin:6px 0 2px}.card-note{font-size:10px}.cards .card:after{width:48px;height:48px;right:-20px;top:-20px}@media(max-width:760px){.cards{gap:4px;margin-bottom:7px}.card{padding:8px 6px;border-radius:10px}.card-label{font-size:9px;gap:4px}.amount{font-size:13px;letter-spacing:-.3px;margin:5px 0 1px}.card-note{font-size:7px;line-height:1.2}.feedback-toggle{padding:7px 10px;font-size:11px;margin-bottom:7px}.feedback-panel{margin-bottom:7px!important}}
 
+
+/* Compact dashboard: shorter budget summary and less scrolling */
+.cards[data-dashboard="summary"]{gap:8px;margin:0 0 10px}
+.cards[data-dashboard="summary"] .card{padding:10px 13px;border-radius:11px;min-height:0}
+.cards[data-dashboard="summary"] .card-label{font-size:11px;gap:6px}
+.cards[data-dashboard="summary"] .card-label .dot{width:6px;height:6px}
+.cards[data-dashboard="summary"] .amount{font-size:19px;margin:5px 0 2px;letter-spacing:-.4px}
+.cards[data-dashboard="summary"] .card-note{font-size:10px;line-height:1.25}
+.intro{margin-bottom:12px}.intro h2{font-size:23px}.intro p{font-size:12px}
+.top{margin-bottom:16px}.panel{padding:14px;border-radius:12px}.panel-head{margin-bottom:9px}
+.layout,.extras,.insights-grid{gap:10px;margin-bottom:10px}
+.analysis{margin-bottom:10px}.analysis-stats{gap:6px;margin-bottom:8px}.analysis-stat{padding:8px}
+.rows .row{padding:8px 0}.side-panel{margin-bottom:10px}.budget-line{margin:12px 0 6px}
+.goal-list{gap:6px;margin-top:10px}.goal-item{padding:9px}.chart{gap:7px;margin-top:10px}
+.calendar{gap:3px}.cal-day{min-height:35px;padding:3px 1px}.compare-grid{gap:6px}.compare-card{padding:8px}
+.schedule-grid{gap:7px}.day-column{min-height:180px;padding:9px}
+@media(max-width:760px){
+.wrap{padding:10px 10px calc(76px + env(safe-area-inset-bottom));}
+.top{margin-bottom:10px;padding:4px 0 8px}.intro{margin-bottom:9px}.intro h2{font-size:19px}.intro p{font-size:11px}
+.cards[data-dashboard="summary"]{gap:5px;margin-bottom:8px}
+.cards[data-dashboard="summary"] .card{padding:7px 6px;border-radius:9px}
+.cards[data-dashboard="summary"] .card-label{font-size:9px;gap:4px;white-space:nowrap}
+.cards[data-dashboard="summary"] .amount{font-size:14px;margin:4px 0 1px;letter-spacing:-.3px}
+.cards[data-dashboard="summary"] .card-note{font-size:8px;line-height:1.15}
+.panel{padding:11px;border-radius:11px}.panel-head{margin-bottom:8px}.panel-head h3{font-size:13px}
+.layout,.extras,.insights-grid{gap:8px;margin-bottom:8px}.analysis-stats{gap:4px}.analysis-stat{padding:7px}
+.row{padding:7px 0}.side-panel{margin-bottom:8px}.budget-line{margin:10px 0 5px}
+.calendar{gap:2px}.cal-day{min-height:30px;font-size:10px}.cal-day small{font-size:8px;margin-top:2px}
+.compare-card{padding:7px 5px}.goal-item{padding:8px}.inline-form{margin-top:9px;gap:5px}
+}
+
 </style>
 </head>
 <body>
