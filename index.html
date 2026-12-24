@@ -25,6 +25,55 @@
 .settings-menu{display:grid;gap:10px;margin-top:8px}.settings-menu button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink)}.settings-menu button>span:first-child{font-size:21px}.settings-menu button>span:nth-child(2){flex:1}.settings-menu strong{display:block;font-size:14px}.settings-menu small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.settings-menu button>span:last-child{font-size:22px;color:var(--muted)}.dashboard-options{display:grid;gap:12px;margin:18px 0}.dashboard-options label{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);padding:12px;border-radius:10px;font-size:13px}.dashboard-options input{accent-color:var(--blue);width:17px;height:17px}.profile-edit-overlay{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}.profile-edit-overlay.open{display:flex}.profile-edit-card{width:min(100%,360px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 18px 50px #0003;opacity:1;backdrop-filter:none}.profile-edit-card .inline-form{display:flex;gap:10px;flex-wrap:wrap}.profile-edit-card input{flex:1;min-width:160px}.profile-edit-card h3{margin:0 0 14px}
 
 
+
+/* Final header layout fix: keep controls in one row and calendar/settings adjacent. */
+.top-tools{display:flex!important;width:auto!important;flex:0 1 auto;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:8px;grid-template-columns:none!important}
+.top-tools>*{grid-column:auto!important;max-width:initial}
+.top-tools .profile-btn{width:auto!important;max-width:180px!important;padding:9px 11px!important;text-align:center!important;font-size:12px!important;flex:0 0 auto}
+.settings-btn{flex:0 0 40px;margin-left:0!important}
+@media(max-width:760px){.top{align-items:center;flex-wrap:wrap}.top-tools{width:100%!important;flex:1 1 100%;justify-content:flex-end;gap:6px}.top-tools .profile-btn{max-width:45px!important;padding:7px!important;font-size:0!important}.top-tools .profile-btn::first-letter{font-size:17px}.month-wrap{display:flex!important;flex:1 1 auto;min-width:0;padding:5px 7px;gap:4px}.month-wrap span{display:none}.month-wrap .month{min-width:0;width:100%;font-size:11px;padding:4px 0}.settings-btn{flex:0 0 36px;width:36px;height:36px;margin-left:0!important;font-size:19px}}
+
+<style>
+
+/* EduPlan modern motion + native-app-like mobile polish */
+:root{--motion-fast:160ms;--motion-mid:240ms;--motion-slow:420ms;--ease-out:cubic-bezier(.2,.75,.25,1)}
+html{scroll-behavior:smooth;scroll-padding-top:18px;-webkit-text-size-adjust:100%}
+body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
+button,.month,.field input,.field select,.filters input,.filters select,.panel,.card,.logo,.icon,.mobile-nav button,.profile-option,.settings-menu button,.small-btn,.add-btn,.save,.theme-btn,.period-switch button,.type-switch button,.cal-day,.lesson-card,.goal-item,.compare-card{transition:transform var(--motion-fast) var(--ease-out),box-shadow var(--motion-mid) var(--ease-out),background-color var(--motion-mid) ease,border-color var(--motion-mid) ease,color var(--motion-mid) ease,opacity var(--motion-mid) ease}
+button{touch-action:manipulation}
+button:active,.small-btn:active,.add-btn:active,.save:active,.theme-btn:active,.profile-option:active,.mobile-nav button:active{transform:scale(.965)}
+.card,.panel{animation:edu-rise .48s var(--ease-out) both}
+.cards .card:nth-child(2){animation-delay:55ms}.cards .card:nth-child(3){animation-delay:110ms}
+.layout>.panel:nth-child(2){animation-delay:90ms}.extras>.panel:nth-child(2),.insights-grid>.panel:nth-child(2){animation-delay:70ms}
+.card:hover,.panel:hover{box-shadow:0 16px 38px #26365a12}
+.logo{position:relative;overflow:hidden}.logo:after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 35%,#ffffff88 50%,transparent 65%);transform:translateX(-80%);animation:edu-shine 5.8s ease-in-out infinite;pointer-events:none}
+.brand h1{letter-spacing:-.8px}
+.icon{box-shadow:inset 0 1px 0 #fff7}
+.row{transition:background var(--motion-fast) ease;padding-left:5px;padding-right:5px;border-radius:10px}.row:hover{background:var(--soft)}
+.cal-day:not(.blank):hover{transform:translateY(-2px);box-shadow:0 5px 14px #4263eb18}
+.fill,.chart-bar{transition:width .65s var(--ease-out)}
+.overlay{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);transition:opacity .22s ease}.overlay.open{animation:edu-fade .2s ease both}.dialog,.guide-dialog,.profile-dialog{animation:edu-pop .28s var(--ease-out) both}
+.mobile-nav button{position:relative;overflow:hidden;border-radius:14px}.mobile-nav button.active{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 18%,transparent)}.mobile-nav button.active span{transform:translateY(-1px)}.mobile-nav button span{transition:transform .2s var(--ease-out)}
+.ai-launch{transition:transform .2s var(--ease-out),box-shadow .2s ease}.ai-launch:active{transform:scale(.92)}.ai-chat{transform-origin:bottom right;animation:edu-pop .25s var(--ease-out) both}
+input,select{transition:border-color .2s ease,box-shadow .2s ease}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
+@keyframes edu-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes edu-pop{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes edu-fade{from{opacity:0}to{opacity:1}}
+@keyframes edu-shine{0%,72%,100%{transform:translateX(-80%)}85%{transform:translateX(80%)}}
+@media(max-width:760px){
+ body{background:var(--bg)}.wrap{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ .top{padding:9px 2px 14px}.brand{min-height:46px}.logo{width:42px;height:42px;border-radius:14px}.brand h1{font-size:18px}.brand small{font-size:10px}
+ .panel,.card{box-shadow:0 5px 18px #26365a0a;border-radius:16px}.panel{padding:16px}.card{padding:13px 10px}
+ .mobile-nav{padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -5px 24px #17233d0b}
+ .mobile-nav button{min-height:52px;font-size:11px}.mobile-nav button span{font-size:20px}
+ .ai-launch{box-shadow:0 10px 28px #4263eb45}
+ .dialog,.guide-dialog,.profile-dialog{border-radius:22px;padding:21px;box-shadow:0 22px 70px #14203d35}
+ .row{padding-left:3px;padding-right:3px}.add-btn,.small-btn,.save{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
 </style>
   <style>
     .guide-launch{position:fixed;left:20px;bottom:22px;z-index:9;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--blue);box-shadow:0 6px 20px #17233d22;font-size:21px;font-weight:800}
@@ -208,120 +257,4 @@ const save=()=>{if(activeProfileId)localStorage.setItem(profileKey(STORE),JSON.s
     document.querySelectorAll('.planner-tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.planner-tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');planMode=b.dataset.plan;document.querySelector('#plannerHint').textContent=planMode==='school'?'Okuldaki derslerini gün ve saatlerine göre planla.':'Okul sonrası ödev, çalışma, kurs ve mola saatlerini planla.';document.querySelector('#addLesson').textContent=planMode==='school'?'＋ Ders ekle':'＋ Etkinlik ekle';renderSchedule()}));document.querySelector('#addLesson').onclick=openLesson;document.querySelector('#closeLesson').onclick=closeLesson;lessonOverlay.addEventListener('click',e=>{if(e.target===lessonOverlay)closeLesson()});
     document.querySelector('#taskForm').addEventListener('submit',e=>{e.preventDefault();const name=document.querySelector('#taskName').value.trim();if(!name)return;studentTasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,due:document.querySelector('#taskDue').value,done:false});saveStudentSupport();e.target.reset();renderStudentTools()});document.querySelector('#examForm').addEventListener('submit',e=>{e.preventDefault();const name=document.querySelector('#examName').value.trim(),date=document.querySelector('#examDate').value;if(!name||!date)return;studentExams.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,date});saveStudentSupport();e.target.reset();renderStudentTools()});renderStudentTools();paintTimer();paintStopwatch();
     document.querySelector('#lessonForm').addEventListener('submit',e=>{e.preventDefault();const start=document.querySelector('#lessonStart').value,end=document.querySelector('#lessonEnd').value;if(end<=start){document.querySelector('#lessonEnd').setCustomValidity('Bitiş saati başlangıçtan sonra olmalı.');document.querySelector('#lessonEnd').reportValidity();document.querySelector('#lessonEnd').setCustomValidity('');return}const lesson={id:lessonEditId||(crypto.randomUUID?crypto.randomUUID():String(Date.now())),mode:planMode,kind:planMode==='after'?document.querySelector('#activityKind').value:'',name:document.querySelector('#lessonName').value.trim(),day:document.querySelector('#lessonDay').value,start,end,note:document.querySelector('#lessonNote').value.trim()};if(lessonEditId)lessons=lessons.map(x=>x.id===lessonEditId?lesson:x);else lessons.push(lesson);savePlan();renderSchedule();e.target.reset();lessonEditId=null;closeLesson()});
-    document.querySelector('#entryForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number(document.querySelector('#amount').value);if(!Number.isFinite(amount)||amount<=0)return;const base={type:document.querySelector('#entryType').value,description:document.querySelector('#description').value.trim(),amount,category:document.querySelector('#category').value,date:document.querySelector('#date').value};if(editId){entries=entries.map(x=>x.id===editId?{...x,...base}:x);save()}else if(document.querySelector('#recurring').checked){const r={...base,id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),every:document.querySelector('#repeatEvery').value,start:base.date};settings.recurring=[...(settings.recurring||[]),r];saveSettings();applyRecurring()}else{entries.push({...base,id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),created:Date.now()});save()}render();e.target.reset();editId=null;document.querySelector('#repeatWrap').hidden=true;document.querySelector('#entryType').value='expense';document.querySelectorAll('.type-switch button').forEach((b,i)=>b.classList.toggle('active',i===0));setCategories('expense');close()});document.querySelector('#searchInput').addEventListener('input',render);document.querySelector('#filterCategory').addEventListener('change',render);document.querySelector('#filterType').addEventListener('change',render);document.querySelector('#clearDay').onclick=()=>{selectedDay='';document.querySelector('#calendarHint').textContent='Bir güne dokunarak o günün hareketlerini filtreleyebilirsin.';render()};monthInput.addEventListener('change',()=>{selectedDay='';render()});setInterval(renderCalendar,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderCalendar()});const filterCategory=document.querySelector('#filterCategory');[...new Set([...categories.expense,...categories.income].map(c=>c[1]))].forEach(c=>filterCategory.insertAdjacentHTML('beforeend',`<option></option>`));[...filterCategory.options].slice(1).forEach((o,i)=>o.value=[...new Set([...categories.expense,...categories.income].map(c=>c[1]))][i]);[...filterCategory.options].slice(1).forEach(o=>o.textContent=o.value);setCategories('expense');updateProfileButton();applyTheme();applyDashboard();if(activeProfile){document.querySelector('#welcomeTitle').textContent=`Hoş geldin, ${activeProfile.name}!`;document.querySelector('#welcomeText').textContent='EduPlan profilin hazır. Planlamaya kaldığın yerden devam et.';applyRecurring();render();renderSchedule();renderStudentTools();if(settings.guideVersion!==3)openGuide()}else{document.querySelector('#welcomeTitle').textContent='EduPlan’a hoş geldin!';document.querySelector('#welcomeText').textContent='Başlamak için kendi profilini oluştur veya mevcut profillerden birini seç.';render();renderSchedule()}document.querySelector('#welcomeEnter').addEventListener('click',()=>{const welcome=document.querySelector('#welcomeScreen');welcome.style.display='none';welcome.setAttribute('aria-hidden','true');document.querySelector('#guideOverlay').classList.remove('open');if(!activeProfile){openProfileManager(true)}else{document.querySelector('#profileOverlay').classList.remove('open');document.querySelector('#budgetView').hidden=false;document.querySelector('#plannerView').hidden=true;setMainView('budget');window.scrollTo({top:0,behavior:'instant'})}});
-  </script>
-  <script>
-    document.querySelector('#guideOpen').addEventListener('click',openGuide);
-    document.querySelectorAll('[data-ai-question]').forEach(button=>button.addEventListener('click',()=>{const input=document.querySelector('#aiInput');input.value=button.dataset.aiQuestion;input.focus()}));
-  </script>
-
-  <script>
-    document.querySelector('#sendFeedback').addEventListener('click',async()=>{
-      const message=document.querySelector('#feedbackText').value.trim();
-      const hint=document.querySelector('#feedbackHint');
-      const button=document.querySelector('#sendFeedback');
-      if(!message){hint.textContent='Lütfen önce önerini yaz.';return}
-      button.disabled=true;button.textContent='Gönderiliyor…';hint.textContent='';
-      const payload={_subject:'EduPlan uygulaması - öneri / geri bildirim',message,profile:document.querySelector('#profileButton').textContent.trim()||'Belirtilmedi',_template:'table'};
-      // Popup is opened immediately on click so browsers don't block it after async work.
-      const resultTab=window.open('about:blank','eduplan_feedback_result');
-      let timer;
-      try{
-        const response=await Promise.race([
-          fetch('https://formsubmit.co/ajax/yigitakbas435@gmail.com',{
-            method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-            body:JSON.stringify(payload)
-          }),
-          new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),12000)})
-        ]);
-        clearTimeout(timer);
-        const result=await response.json();
-        const success=result.success===true||result.success==='true';
-        if(response.ok&&success){
-          if(resultTab)resultTab.close();
-          hint.textContent='FormSubmit kabul etti. İlk kullanımda e-posta adresine gelen “Activate Form” onayına tıklaman gerekir; onaydan sonra gönderiler e-postana ulaşır.';
-          document.querySelector('#feedbackText').value='';
-        }else{
-          const detail=result.message||'FormSubmit gönderimi reddetti.';
-          hint.textContent='Gönderim başarısız: '+detail;
-          if(resultTab)resultTab.close();
-        }
-      }catch(error){
-        clearTimeout(timer);
-        // AJAX/network/CORS failure: send through FormSubmit's standard HTML POST endpoint.
-        if(resultTab){
-          const form=document.createElement('form');
-          form.method='POST';form.action='https://formsubmit.co/yigitakbas435@gmail.com';
-          form.target='eduplan_feedback_result';
-          Object.entries(payload).forEach(([name,value])=>{
-            const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.appendChild(input);
-          });
-          document.body.appendChild(form);form.submit();form.remove();
-          hint.textContent='Tarayıcıdaki AJAX bağlantısı başarısız oldu; standart form yeni sekmede açıldı. Oradaki FormSubmit mesajı gönderimin gerçek durumunu gösterecek. İlk kullanımda e-posta onayı gerekebilir.';
-        }else{
-          hint.textContent='Tarayıcı yeni sekme açmayı engelledi ve AJAX gönderimi başarısız oldu. Site izinlerinden açılır pencerelere izin verip tekrar dene.';
-        }
-      }finally{
-        button.disabled=false;button.textContent='Öneriyi gönder';
-      }
-    });
-  </script>
-  <script>
-    // EduPlan bulut eşitleme köprüsü: mevcut yerel profilleri ve profil verilerini dışa/içe aktarır.
-
-  </script>
-  </body>
-</html>
-
-
-
-
-
-
-
-
-/* Final header layout fix: keep controls in one row and calendar/settings adjacent. */
-.top-tools{display:flex!important;width:auto!important;flex:0 1 auto;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:8px;grid-template-columns:none!important}
-.top-tools>*{grid-column:auto!important;max-width:initial}
-.top-tools .profile-btn{width:auto!important;max-width:180px!important;padding:9px 11px!important;text-align:center!important;font-size:12px!important;flex:0 0 auto}
-.settings-btn{flex:0 0 40px;margin-left:0!important}
-@media(max-width:760px){.top{align-items:center;flex-wrap:wrap}.top-tools{width:100%!important;flex:1 1 100%;justify-content:flex-end;gap:6px}.top-tools .profile-btn{max-width:45px!important;padding:7px!important;font-size:0!important}.top-tools .profile-btn::first-letter{font-size:17px}.month-wrap{display:flex!important;flex:1 1 auto;min-width:0;padding:5px 7px;gap:4px}.month-wrap span{display:none}.month-wrap .month{min-width:0;width:100%;font-size:11px;padding:4px 0}.settings-btn{flex:0 0 36px;width:36px;height:36px;margin-left:0!important;font-size:19px}}
-\n<style>\n
-/* EduPlan modern motion + native-app-like mobile polish */
-:root{--motion-fast:160ms;--motion-mid:240ms;--motion-slow:420ms;--ease-out:cubic-bezier(.2,.75,.25,1)}
-html{scroll-behavior:smooth;scroll-padding-top:18px;-webkit-text-size-adjust:100%}
-body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
-button,.month,.field input,.field select,.filters input,.filters select,.panel,.card,.logo,.icon,.mobile-nav button,.profile-option,.settings-menu button,.small-btn,.add-btn,.save,.theme-btn,.period-switch button,.type-switch button,.cal-day,.lesson-card,.goal-item,.compare-card{transition:transform var(--motion-fast) var(--ease-out),box-shadow var(--motion-mid) var(--ease-out),background-color var(--motion-mid) ease,border-color var(--motion-mid) ease,color var(--motion-mid) ease,opacity var(--motion-mid) ease}
-button{touch-action:manipulation}
-button:active,.small-btn:active,.add-btn:active,.save:active,.theme-btn:active,.profile-option:active,.mobile-nav button:active{transform:scale(.965)}
-.card,.panel{animation:edu-rise .48s var(--ease-out) both}
-.cards .card:nth-child(2){animation-delay:55ms}.cards .card:nth-child(3){animation-delay:110ms}
-.layout>.panel:nth-child(2){animation-delay:90ms}.extras>.panel:nth-child(2),.insights-grid>.panel:nth-child(2){animation-delay:70ms}
-.card:hover,.panel:hover{box-shadow:0 16px 38px #26365a12}
-.logo{position:relative;overflow:hidden}.logo:after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 35%,#ffffff88 50%,transparent 65%);transform:translateX(-80%);animation:edu-shine 5.8s ease-in-out infinite;pointer-events:none}
-.brand h1{letter-spacing:-.8px}
-.icon{box-shadow:inset 0 1px 0 #fff7}
-.row{transition:background var(--motion-fast) ease;padding-left:5px;padding-right:5px;border-radius:10px}.row:hover{background:var(--soft)}
-.cal-day:not(.blank):hover{transform:translateY(-2px);box-shadow:0 5px 14px #4263eb18}
-.fill,.chart-bar{transition:width .65s var(--ease-out)}
-.overlay{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);transition:opacity .22s ease}.overlay.open{animation:edu-fade .2s ease both}.dialog,.guide-dialog,.profile-dialog{animation:edu-pop .28s var(--ease-out) both}
-.mobile-nav button{position:relative;overflow:hidden;border-radius:14px}.mobile-nav button.active{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 18%,transparent)}.mobile-nav button.active span{transform:translateY(-1px)}.mobile-nav button span{transition:transform .2s var(--ease-out)}
-.ai-launch{transition:transform .2s var(--ease-out),box-shadow .2s ease}.ai-launch:active{transform:scale(.92)}.ai-chat{transform-origin:bottom right;animation:edu-pop .25s var(--ease-out) both}
-input,select{transition:border-color .2s ease,box-shadow .2s ease}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
-@keyframes edu-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes edu-pop{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes edu-fade{from{opacity:0}to{opacity:1}}
-@keyframes edu-shine{0%,72%,100%{transform:translateX(-80%)}85%{transform:translateX(80%)}}
-@media(max-width:760px){
- body{background:var(--bg)}.wrap{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(100px + env(safe-area-inset-bottom))}
- .top{padding:9px 2px 14px}.brand{min-height:46px}.logo{width:42px;height:42px;border-radius:14px}.brand h1{font-size:18px}.brand small{font-size:10px}
- .panel,.card{box-shadow:0 5px 18px #26365a0a;border-radius:16px}.panel{padding:16px}.card{padding:13px 10px}
- .mobile-nav{padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -5px 24px #17233d0b}
- .mobile-nav button{min-height:52px;font-size:11px}.mobile-nav button span{font-size:20px}
- .ai-launch{box-shadow:0 10px 28px #4263eb45}
- .dialog,.guide-dialog,.profile-dialog{border-radius:22px;padding:21px;box-shadow:0 22px 70px #14203d35}
- .row{padding-left:3px;padding-right:3px}.add-btn,.small-btn,.save{min-height:42px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-\n</style>\n
+    document.querySelector('#entryForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number(document.querySelector('#amount').value);if(!Number.isFinite(amount)||amount<=0)return;const base={type:document.querySelector('#entryType').value,description:document.querySelector('#description').value.trim(),amount,category:document.querySelector('#category').value,date:document.querySelector('#date').value};if(editId){entries=entries.map(x=>x.id===editId?{...x,...base}:x);save()}else if(document.querySelector('#recurring').checked){const r={...base,id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),every:document.querySelector('#repeatEvery').value,start:base.date};settings.recurring=[...(settings.recurring||[]),r];saveSettings();applyRecurring()}else{entries.push({...base,id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),created:Date.now()});save()}render();e.target.reset();editId=null;document.querySelector('#repeatWrap').hidden=true;document.querySelector('#entryType').value='expense';document.querySelectorAll('.type-switch button').forEach((b,i)=>b.classList.toggle('active',i===0));setCategories('expense');close()});document.querySelector('#searchInput').addEventListener('input',render);document.querySelector('#filterCategory').addEventListener('
