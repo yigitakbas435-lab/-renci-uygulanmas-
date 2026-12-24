@@ -33,7 +33,10 @@
 .settings-btn{flex:0 0 40px;margin-left:0!important}
 @media(max-width:760px){.top{align-items:center;flex-wrap:wrap}.top-tools{width:100%!important;flex:1 1 100%;justify-content:flex-end;gap:6px}.top-tools .profile-btn{max-width:45px!important;padding:7px!important;font-size:0!important}.top-tools .profile-btn::first-letter{font-size:17px}.month-wrap{display:flex!important;flex:1 1 auto;min-width:0;padding:5px 7px;gap:4px}.month-wrap span{display:none}.month-wrap .month{min-width:0;width:100%;font-size:11px;padding:4px 0}.settings-btn{flex:0 0 36px;width:36px;height:36px;margin-left:0!important;font-size:19px}}
 
-<style>
+  <style>
+    .guide-launch{position:fixed;left:20px;bottom:22px;z-index:9;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--blue);box-shadow:0 6px 20px #17233d22;font-size:21px;font-weight:800}
+    @media(max-width:760px){.guide-launch{left:14px;bottom:calc(80px + env(safe-area-inset-bottom));width:44px;height:44px}}
+  <style>
 
 /* EduPlan modern motion + native-app-like mobile polish */
 :root{--motion-fast:160ms;--motion-mid:240ms;--motion-slow:420ms;--ease-out:cubic-bezier(.2,.75,.25,1)}
@@ -75,10 +78,7 @@ input,select{transition:border-color .2s ease,box-shadow .2s ease}
 
 
 </style>
-  <style>
-    .guide-launch{position:fixed;left:20px;bottom:22px;z-index:9;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--blue);box-shadow:0 6px 20px #17233d22;font-size:21px;font-weight:800}
-    @media(max-width:760px){.guide-launch{left:14px;bottom:calc(80px + env(safe-area-inset-bottom));width:44px;height:44px}}
-  </style>
+</style>
   <style>
     .cal-day.today{background:#e8edff;border:2px solid var(--blue);color:var(--blue);font-weight:800}.today-mark{display:block;color:var(--blue);font-size:7px;line-height:1.1;font-style:normal;font-weight:800}
     .ai-launch{font-size:17px;font-weight:850;letter-spacing:-.7px}.ai-suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}.ai-suggestions button{border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--blue);padding:6px 9px;font-size:10px;font-weight:650}
