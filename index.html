@@ -79,11 +79,11 @@ input,select{transition:border-color .2s ease,box-shadow .2s ease}
 
 
 
-</sty ay.today{background:#e8edff;border:2px solid var(--blue);color:var(--blue);font-weight:800}.today-mark{display:block;color:var(--blue);font-size:7px;line-height:1.1;font-style:normal;font-weight:800}
+ .cal-day.today{background:#e8edff;border:2px solid var(--blue);color:var(--blue);font-weight:800}.today-mark{display:block;color:var(--blue);font-size:7px;line-height:1.1;font-style:normal;font-weight:800}
     .ai-launch{font-size:17px;font-weight:850;letter-spacing:-.7px}.ai-suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}.ai-suggestions button{border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--blue);padding:6px 9px;font-size:10px;font-weight:650}
   
 
-  .device-ssplay:flex;align-items:center;gap:3px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:11px;flex-shrink:0}
+  .device-switch{display:flex;align-items:center;gap:3px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:11px;flex-shrink:0}
   .device-switch button{border:0;border-radius:8px;background:transparent;color:var(--muted);padding:8px 10px;font-size:11px;font-weight:750;white-space:nowrap;cursor:pointer}
   .device-switch button.active{background:var(--surface);color:var(--blue);box-shadow:0 1px 5px #17233d12}
   .ai-external-btn{display:flex;align-items:center;gap:7px;align-self:stretch;justify-content:center;margin:0 10px 7px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--blue);padding:10px 12px;font-size:11px;font-weight:750;text-decoration:none;cursor:pointer}
@@ -119,7 +119,7 @@ input,select{transition:border-color .2s ease,box-shadow .2s ease}
   }
 
 
-    .welcome-screeon:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 20% 15%,#dbe5ff 0,transparent 38%),linear-gradient(145deg,#f7f9ff,#eaf0ff);color:#17233d;text-align:center}.welcome-box{width:min(420px,100%);animation:welcomeIn .55s ease both}.edu-logo-mark{width:100px;height:100px;margin:0 auto 22px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(145deg,#6d86ff,#4263eb);color:#fff;font-size:42px;font-weight:900;letter-spacing:-3px;box-shadow:0 18px 45px #4263eb45;position:relative}.edu-logo-mark:after{content:"";position:absolute;inset:9px;border:1.5px solid #ffffff75;border-radius:23px}.welcome-box h2{font-size:28px;letter-spacing:-.7px;margin:0 0 10px}.welcome-box p{color:#687795;font-size:14px;line-height:1.6;margin:0 0 25px}.welcome-enter{border:0;border-radius:12px;background:#4263eb;color:white;padding:13px 25px;font-weight:750;font-size:14px;box-shadow:0 8px 22px #4263eb35}.welcome-enter:hover{filter:brightness(.95)}@keyframes welcomeIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}body.dark .welcome-screen{background:radial-gradient(circle at 20% 15%,#293b65 0,transparent 38%),linear-gradient(145deg,#111827,#1b2638);color:#e8edf8}body.dark .welcome-screen p{color:#a0acc2}
+    .welcome-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 20% 15%,#dbe5ff 0,transparent 38%),linear-gradient(145deg,#f7f9ff,#eaf0ff);color:#17233d;text-align:center}.welcome-box{width:min(420px,100%);animation:welcomeIn .55s ease both}.edu-logo-mark{width:100px;height:100px;margin:0 auto 22px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(145deg,#6d86ff,#4263eb);color:#fff;font-size:42px;font-weight:900;letter-spacing:-3px;box-shadow:0 18px 45px #4263eb45;position:relative}.edu-logo-mark:after{content:"";position:absolute;inset:9px;border:1.5px solid #ffffff75;border-radius:23px}.welcome-box h2{font-size:28px;letter-spacing:-.7px;margin:0 0 10px}.welcome-box p{color:#687795;font-size:14px;line-height:1.6;margin:0 0 25px}.welcome-enter{border:0;border-radius:12px;background:#4263eb;color:white;padding:13px 25px;font-weight:750;font-size:14px;box-shadow:0 8px 22px #4263eb35}.welcome-enter:hover{filter:brightness(.95)}@keyframes welcomeIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}body.dark .welcome-screen{background:radial-gradient(circle at 20% 15%,#293b65 0,transparent 38%),linear-gradient(145deg,#111827,#1b2638);color:#e8edf8}body.dark .welcome-screen p{color:#a0acc2}
 
 
 /* Desktop-first dashboar: stable header, broad workspace, compact week cards */
@@ -146,10 +146,14 @@ input,select{transition:border-color .2s ease,box-shadow .2s ease}
 
 body:has(#budgetView:target) #welen{display:none!important}.welcome-enter{display:inline-block;text-decoration:none}
 .top-tools{position:relative}
-.settings-in-left:auto;display:grid;place-items:center;width:40px;height:40px;padding:0;font-size:20px}
+.settings-btn{margin-left:auto;display:grid;place-items:center;width:40px;height:40px;padding:0;font-size:20px}
 @media(max-width:760px){.top-tools{flex:1;justify-content:flex-end}.settings-btn{margin-left:auto;width:36px;height:36px;padding:0;font-size:19px}}
 
 
+
+/* Fix mobile month selector visibility and restore a clear, usable settings button */
+@media(max-width:760px){.month-wrap{display:flex!important;flex:1 1 auto;min-width:0}.month-wrap span{display:none}.month-wrap .month{display:block!important;min-width:0;width:100%;font-size:12px;padding:5px 0}.top-tools{display:flex!important;flex-wrap:nowrap!important;gap:6px}.settings-btn{flex:0 0 36px!important;width:36px!important;height:36px!important;margin-left:0!important;padding:0!important;display:grid!important;place-items:center!important}}
+.month-wrap .month{color:var(--ink)!important;opacity:1!important;visibility:visible!important}
 </style>
 </head>
 <body>
@@ -279,6 +283,10 @@ const save=()=>{if(activeProfileId)localStorage.setItem(profileKey(STORE),JSON.s
     document.querySelector('#clearDay').addEventListener('click',()=>{selectedDay='';render();});
     document.querySelector('#themeToggle').addEventListener('click',()=>{settings.theme=settings.theme==='dark'?'light':'dark';saveSettings();applyTheme();});
     document.querySelectorAll('[data-ai-question]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('#aiInput').value=b.dataset.aiQuestion;document.querySelector('#aiInput').focus()}));
+    const monthNow=new Date();if(!monthInput.value)monthInput.value=`${monthNow.getFullYear()}-${String(monthNow.getMonth()+1).padStart(2,'0')}`;
+    document.querySelector('#settingsOpen').onclick=()=>document.querySelector('#settingsOverlay').classList.add('open');
+    document.querySelector('#settingsClose').onclick=()=>document.querySelector('#settingsOverlay').classList.remove('open');
+    document.querySelector('#settingsOverlay').onclick=e=>{if(e.target.id==='settingsOverlay')e.currentTarget.classList.remove('open')};
     if(activeProfile){loadProfileData();updateProfileButton();applyTheme();render();renderSchedule();renderStudentTools();if(settings.guideVersion!==3)openGuide();}
     else{updateProfileButton();openProfileManager(true);}
   </script>
