@@ -193,6 +193,14 @@ body:has(#budgetView:target) #welen{display:none!important}.welcome-enter{displa
 .compare-card{padding:7px 5px}.goal-item{padding:8px}.inline-form{margin-top:9px;gap:5px}
 }
 
+
+/* Compact, left-aligned monthly summary cards */
+#budgetView>.cards[data-dashboard="summary"]{width:min(100%,720px);margin:0 0 14px 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#budgetView>.cards[data-dashboard="summary"]>.card{height:88px;min-height:88px;padding:10px 13px;border-radius:12px;display:flex;flex-direction:column;justify-content:center}
+#budgetView>.cards[data-dashboard="summary"] .card-label{font-size:11px;line-height:1.15}
+#budgetView>.cards[data-dashboard="summary"] .amount{font-size:19px;line-height:1.15;margin:6px 0 2px;letter-spacing:-.45px}
+#budgetView>.cards[data-dashboard="summary"] .card-note{font-size:9px;line-height:1.15}
+@media(max-width:760px){#budgetView>.cards[data-dashboard="summary"]{width:100%;gap:6px}#budgetView>.cards[data-dashboard="summary"]>.card{height:76px;min-height:76px;padding:8px 7px}#budgetView>.cards[data-dashboard="summary"] .card-label{font-size:9px;gap:4px}#budgetView>.cards[data-dashboard="summary"] .amount{font-size:15px;margin:5px 0 2px}#budgetView>.cards[data-dashboard="summary"] .card-note{font-size:8px}}
 </style>
 </head>
 <body>
