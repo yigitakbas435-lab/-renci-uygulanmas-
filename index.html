@@ -235,7 +235,7 @@ body:has(#budgetView:target) #welen{display:none!important}.welcome-enter{displa
 .summary-compare-row .calendar{align-content:start}
 @media(max-width:760px){.summary-compare-row{grid-template-columns:1fr;gap:8px;margin-bottom:10px}}
 /* Smart Budget Analysis: wider desktop layout */
-.analysis-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(420px,1fr);gap:20px;align-items:stretch;margin-top:12px;width:calc(100vw - 64px);max-width:1680px;position:relative;left:50%;transform:translateX(-50%)}
+.analysis-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(420px,1fr);gap:20px;align-items:stretch;margin-top:12px;width:calc(100% + 48px);max-width:none;position:relative;margin-left:-24px;margin-right:-24px;left:auto;transform:none;box-sizing:border-box}
 #analysisContent[hidden]{display:none!important}
 .analysis-layout>.analysis,.analysis-layout>.analysis-compare{margin:0;min-width:0;height:100%}
 .analysis-compare{display:block!important;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
