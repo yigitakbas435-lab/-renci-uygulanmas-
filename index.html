@@ -194,6 +194,11 @@ body:has(#budgetView:target) #welen{display:none!important}.welcome-enter{displa
 }
 
 
+
+/* Shorter original summary cards */
+#budgetView>.summary-compare-row>.cards[data-dashboard="summary"]>.card{height:72px;min-height:72px;padding:9px 12px}
+#budgetView>.summary-compare-row>.cards[data-dashboard="summary"] .amount{font-size:20px;margin:7px 0 3px}
+@media(max-width:760px){#budgetView>.summary-compare-row>.cards[data-dashboard="summary"]>.card{height:60px;min-height:60px;padding:6px 5px}#budgetView>.summary-compare-row>.cards[data-dashboard="summary"] .amount{font-size:14px;margin:4px 0 2px}}
 </style>
 </head>
 <body>
