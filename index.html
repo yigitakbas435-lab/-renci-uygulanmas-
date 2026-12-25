@@ -235,6 +235,16 @@ body:has(#budgetView:target) #welen{display:none!important}.welcome-enter{displa
 .summary-compare-row .calendar{align-content:start}
 @media(max-width:760px){.summary-compare-row{grid-template-columns:1fr;gap:8px;margin-bottom:10px}}
 .analysis-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:12px}#analysisContent[hidden]{display:none!important}.analysis-layout>.analysis,.analysis-layout>.analysis-compare{margin:0;min-width:0;height:100%}.analysis-compare{padding:22px;border:1px solid var(--line);border-radius:var(--radius,16px);background:var(--surface)}.analysis-compare .panel-head{margin-bottom:10px}.analysis-toggle{display:inline-flex;width:auto;min-width:260px;max-width:100%;margin-top:12px}@media(max-width:760px){.analysis-layout{grid-template-columns:1fr;gap:10px}}
+
+/* Make Smart Budget Analysis content flow horizontally, without changing its toggle button */
+#analysisContent>.analysis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:16px;align-items:start}
+#analysisContent>.analysis>.analysis-head{grid-column:1/-1}
+#analysisContent>.analysis>.analysis-stats{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+#analysisContent>.analysis>.analysis-copy{grid-column:1}
+#analysisContent>.analysis>.analysis-foot{grid-column:1}
+#analysisContent>.analysis>.compare-grid{grid-column:2;grid-row:3;align-self:start}
+#analysisContent>.analysis>.compare-note{grid-column:2;grid-row:4;margin-top:8px}
+@media(max-width:760px){#analysisContent>.analysis{grid-template-columns:1fr}#analysisContent>.analysis>.analysis-head,#analysisContent>.analysis>.analysis-stats,#analysisContent>.analysis>.analysis-copy,#analysisContent>.analysis>.analysis-foot,#analysisContent>.analysis>.compare-grid,#analysisContent>.analysis>.compare-note{grid-column:1;grid-row:auto}}
 </style>
 </head>
 <body>
