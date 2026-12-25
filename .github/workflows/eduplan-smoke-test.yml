@@ -20,17 +20,17 @@ jobs:
           (async () => {
             const browser = await chromium.launch({headless:true});
             const page = await browser.newPage();
-            page.on('pageerror', e => console.error('PAGE JS ERROR:', e.message));
+            page.on('pageerror', e => console.error('PAGE JS ERROR:', e.message, e.stack));
             let loaded = false;
             for (let i=0;i<18;i++) {
               try { await page.goto('https://yigitakbas435-lab.github.io/-renci-uygulanmas-/?smoke='+Date.now(), {waitUntil:'domcontentloaded',timeout:20000}); loaded=true; break; }
               catch(e) { await page.waitForTimeout(10000); }
             }
             if (!loaded) throw new Error('GitHub Pages did not load');
-            await page.waitForTimeout(1500);
+            await page.waitForTimeout(1500);\n            const html=await page.content();\n            for (const m of html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\\\/script>/gi)) { try { new Function(m[1]); } catch(e) { console.error('INLINE SCRIPT PARSE:',e.message); console.error(m[1].split('\\n').map((line,i)=>String(i+1).padStart(4)+': '+line).filter((line,i)=>i>0).slice(Math.max(0,Number((e.stack.match(/<anonymous>:(\\d+)/)||[])[1])-6),Number((e.stack.match(/<anonymous>:(\\d+)/)||[])[1])+6).join('\\n')); throw e; } }
             const welcome = page.locator('#welcomeScreen');
             if (await welcome.isVisible().catch(()=>false)) {
-              await page.locator('#welcomeEnter').click();
+              await page.locator('#welcomeEnter').click({force:true});
               await page.waitForTimeout(300);
             }
             // Create a disposable smoke-test profile if first launch asks for one.
