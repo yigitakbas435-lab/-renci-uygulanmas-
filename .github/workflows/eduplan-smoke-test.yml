@@ -1,0 +1,61 @@
+name: EduPlan browser smoke test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Wait for Pages and test key buttons
+        run: |
+          cat > smoke.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage();
+            page.on('pageerror', e => console.error('PAGE JS ERROR:', e.message));
+            let loaded = false;
+            for (let i=0;i<18;i++) {
+              try { await page.goto('https://yigitakbas435-lab.github.io/-renci-uygulanmas-/?smoke='+Date.now(), {waitUntil:'domcontentloaded',timeout:20000}); loaded=true; break; }
+              catch(e) { await page.waitForTimeout(10000); }
+            }
+            if (!loaded) throw new Error('GitHub Pages did not load');
+            await page.waitForTimeout(1500);
+            const welcome = page.locator('#welcomeScreen');
+            if (await welcome.isVisible().catch(()=>false)) {
+              await page.locator('#welcomeEnter').click();
+              await page.waitForTimeout(300);
+            }
+            // Create a disposable smoke-test profile if first launch asks for one.
+            if (await page.locator('#profileOverlay').isVisible().catch(()=>false)) {
+              await page.locator('#profileName').fill('BrowserTest');
+              await page.locator('#profileSubmit').click();
+              await page.waitForTimeout(500);
+            }
+            const checks = [
+              ['Hareket ekle', '#openDialog', '#movementDialog'],
+              ['Akıllı bütçe', '#analysisToggle', '[data-dashboard="analysis"]'],
+              ['Ders planı', '#viewToggle', '#lessonView'],
+              ['Profil', '#profileButton', '#profileOverlay']
+            ];
+            for (const [name, button, target] of checks) {
+              await page.locator(button).click();
+              await page.waitForTimeout(350);
+              const exists = await page.locator(target).count();
+              const visible = exists ? await page.locator(target).first().isVisible().catch(()=>false) : false;
+              console.log(name+': target '+target+' count='+exists+' visible='+visible);
+              if (!exists || !visible) throw new Error(name+' button did not show expected UI '+target);
+              if (name==='Profil') await page.locator('#closeProfiles').click().catch(()=>{});
+              if (name==='Hareket ekle') await page.locator('#closeDialog').click().catch(()=>{});
+            }
+            await browser.close();
+          })().catch(e => { console.error(e); process.exit(1); });
+          EOF
+          node smoke.cjs
