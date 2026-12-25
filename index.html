@@ -356,7 +356,7 @@ const save=()=>{if(activeProfileId)localStorage.setItem(profileKey(STORE),JSON.s
     document.querySelector('#filterType').addEventListener('change',render);
     monthInput.addEventListener('change',()=>{selectedDay='';render();});
     document.querySelector('#clearDay').addEventListener('click',()=>{selectedDay='';render();});
-    const themeToggle=document.querySelector('#themeToggle');if(themeToggle)themeToggle.addEventListener('click',()=>{settings.theme=settings.theme==='dark'?'light':'dark';saveSettings();applyTheme();});
+    /* themeToggle kaldırıldığı için bu eski bağlayıcı devre dışı bırakıldı. */
     document.querySelectorAll('[data-ai-question]').forEach(b=>b.addEventListener('click',()=>{const question=b.dataset.aiQuestion;addAiMessage(question,'user');addAiMessage(answerAi(question),'bot');document.querySelector('#aiInput').focus()}));
     const welcomeEnter=document.querySelector("#welcomeEnter");const welcomeScreen=document.querySelector("#welcomeScreen");if(welcomeEnter&&welcomeScreen){welcomeEnter.addEventListener("click",()=>{welcomeEnter.disabled=true;welcomeScreen.hidden=true;welcomeScreen.style.display="none";welcomeScreen.setAttribute("aria-hidden","true");document.body.classList.add("app-started");if(!activeProfile){openProfileManager(true);document.querySelector("#profileOverlay").style.zIndex="1001";document.querySelector("#profileName").focus();}else{document.querySelector("#budgetView")?.scrollIntoView({behavior:"auto",block:"start"});}welcomeEnter.disabled=false;});}
     const monthNow=new Date();if(!monthInput.value)monthInput.value=`${monthNow.getFullYear()}-${String(monthNow.getMonth()+1).padStart(2,'0')}`;
