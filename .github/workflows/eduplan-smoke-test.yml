@@ -43,7 +43,7 @@ jobs:
               await page.locator('#profileSubmit').click();
               await page.waitForTimeout(700);
               if (await page.locator('#profileOverlay').isVisible().catch(()=>false)) throw new Error('Profile overlay still open after submit');
-              console.log('Profile button after create:', await page.locator('#profileButton').textContent());\n              console.log('Stored profiles:', await page.evaluate(()=>localStorage.getItem('butce-profiles-v1')));
+              if (!(await page.locator('#profileButton').textContent()).includes('SmokeTest')) throw new Error('Profile name not active');
             }
             const checks = [
               ['Movement modal', '#openDialog', '#movementOverlay'],
