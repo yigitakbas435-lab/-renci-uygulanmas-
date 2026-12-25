@@ -27,7 +27,7 @@ jobs:
               catch(e) { await page.waitForTimeout(10000); }
             }
             if (!loaded) throw new Error('GitHub Pages did not load');
-            await page.waitForTimeout(1500);\n            const html=await page.content();\n            for (const m of html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\\\/script>/gi)) { try { new Function(m[1]); } catch(e) { console.error('INLINE SCRIPT PARSE:',e.message); console.error(m[1].split('\\n').map((line,i)=>String(i+1).padStart(4)+': '+line).filter((line,i)=>i>0).slice(Math.max(0,Number((e.stack.match(/<anonymous>:(\\d+)/)||[])[1])-6),Number((e.stack.match(/<anonymous>:(\\d+)/)||[])[1])+6).join('\\n')); throw e; } }
+            await page.waitForTimeout(1500);\n            for (const s of await page.locator('script').all()) {\n              const code = await s.textContent();\n              try { new Function(code); } catch(e) { console.error('INLINE SCRIPT PARSE:', e.message, e.stack); throw e; }\n            }
             const welcome = page.locator('#welcomeScreen');
             if (await welcome.isVisible().catch(()=>false)) {
               await page.locator('#welcomeEnter').click({force:true});
