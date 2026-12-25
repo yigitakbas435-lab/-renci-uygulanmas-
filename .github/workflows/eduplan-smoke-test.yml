@@ -16,7 +16,10 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const start = html.indexOf('<script>') + 8;\n          const end = html.indexOf('</script>', start);\n          if (start < 8 || end < start) throw new Error('No inline app script found');\n          fs.writeFileSync('app-check.js', html.slice(start, end));
+          const start = html.indexOf('<script>') + 8;
+          const end = html.indexOf('</script>', start);
+          if (start < 8 || end < start) throw new Error('No inline app script found');
+          fs.writeFileSync('app-check.js', html.slice(start, end));
           NODE
           node --check app-check.js
       - run: npm install --no-save playwright
