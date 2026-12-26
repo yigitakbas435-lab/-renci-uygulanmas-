@@ -252,6 +252,7 @@ body:has(#budgetView:target) #welen{display:none!important}.welcome-enter{displa
 @media(max-width:539px){#budgetView .layout[data-dashboard="transactions"]{grid-template-columns:minmax(0,1fr)!important}}
 
     body.planner-active #budgetView [data-dashboard="transactions"],body.planner-active #budgetView [data-dashboard="extras"],body.planner-active #budgetView #movementOverlay,body.planner-active #budgetView #goalOverlay{display:none!important}
+body.planner-active #budgetView [data-dashboard="transactions"],body.planner-active #budgetView [data-dashboard="extras"]{display:none!important}
 </style>
 </head>
 <body>
@@ -304,7 +305,7 @@ body:has(#budgetView:target) #welen{display:none!important}.welcome-enter{displa
   <section class="ai-chat" id="aiChat" role="dialog" aria-label="Uygulama asistanı ve ChatGPT" aria-hidden="true"><header class="ai-head"><div><strong>✦ Uygulama asistanı</strong><small>Bütçe, ders planı ve uygulama kullanımı hakkında sor</small></div><button class="ai-close" id="aiClose" type="button" aria-label="Sohbeti kapat">×</button></header><div class="ai-messages" id="aiMessages" aria-live="polite"><div class="ai-msg bot">Uygulamadaki harcamaların, gelirlerin, birikim hedeflerin, derslerin, teslim tarihlerin ve özelliklerin hakkında sorabilirsin.</div></div><div class="ai-suggestions"><button type="button" data-ai-question="Bu ay bütçe özetim ne?">Bütçe özetim</button><button type="button" data-ai-question="Bu haftaki okul sonrası planım ne?">Ders planım</button><button type="button" data-ai-question="Uygulamayı nasıl kullanırım?">Nasıl kullanılır?</button></div><form class="ai-form" id="aiForm"><input id="aiInput" type="text" maxlength="1500" placeholder="Uygulamayla ilgili bir şey sor…" aria-label="Asistana mesaj yaz" autocomplete="off" required><button type="submit" aria-label="Uygulama asistanına sor">Sor</button></form><a class="ai-external-btn" id="askChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✦</span> Daha fazla destek için tıklayın <span aria-hidden="true">↗</span></a><p class="ai-privacy-note">Bu asistan uygulama verilerini cihazında inceler. Alttaki düğme ChatGPT’yi ayrı sekmede açar; bütçe kayıtların paylaşılmaz.</p></section>
   <script>
     // Uygulama sürümünü tek noktadan yönet; ayarlar ve geri bildirim aynı sürümü gösterir.
-    const APP_VERSION='1.0.12';
+    const APP_VERSION='1.0.13';
     const versionLabel=document.querySelector('#settingsVersionLabel');
     if(versionLabel)versionLabel.textContent='EduPlan v'+APP_VERSION;
 
