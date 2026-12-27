@@ -47,7 +47,7 @@ jobs:
               if (!(await page.locator('#profileButton').textContent()).includes('SmokeTest')) throw new Error('Profile name not active');
             }
             const checks = [
-              ['Movement modal', '#openDialog', '#movementOverlay'],
+              ['Add movement dialog', '#openDialog', '#overlay'],
               ['Smart budget section', '#analysisToggle', '[data-dashboard="analysis"]'],
               ['Lesson planner view', '#viewToggle', '#plannerView'],
               ['Profile manager', '#profileButton', '#profileOverlay']
@@ -56,10 +56,16 @@ jobs:
               await page.locator(button).click({force:true});
               await page.waitForTimeout(250);
               if (!(await page.locator(target).isVisible().catch(()=>false))) throw new Error(label+' not visible');
-              if (label==='Movement modal') await page.locator('#movementClose').click({force:true});
+              if (label==='Add movement dialog') await page.locator('#closeDialog').click({force:true});
               if (label==='Profile manager') await page.locator('#closeProfiles').click({force:true});
               if (label==='Lesson planner view') await page.locator('#viewToggle').click({force:true});
             }
+            await page.locator('#aiOpen').click({force:true});
+            if (!(await page.locator('#aiChat').isVisible().catch(()=>false))) throw new Error('AI chat panel did not open');
+            await page.locator('#aiInput').fill('Bu ay ne kadar harcadım?');
+            await page.locator('#aiSend').click({force:true});
+            if (!(await page.locator('#aiMessages').textContent()).includes('Bu ay ne kadar harcadım?')) throw new Error('AI question did not appear in chat');
+            await page.locator('#aiClose').click({force:true});
             await page.locator('#feedbackToggle').click({force:true});
             if (!(await page.locator('#feedbackPanel').isVisible().catch(()=>false))) throw new Error('Feedback panel did not open');
             await page.locator('#feedbackText').fill('Automated smoke test feedback');
