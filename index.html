@@ -315,9 +315,9 @@ body.planner-active [data-dashboard="transactions"],body.planner-active [data-da
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <script>
     // Uygulama sürümünü tek noktadan yönet; ayarlar ve geri bildirim aynı sürümü gösterir.
-    const APP_VERSION='1.0.42';
+    const APP_VERSION='1.0.43';
     const versionLabel=document.querySelector('#settingsVersionLabel');
-    if(versionLabel)versionLabel.textContent='EduPlan v'+APP_VERSION;const updateLabel=document.querySelector('#settingsUpdateLabel');if(updateLabel)updateLabel.textContent='E-posta hesabı ve cihazlar arası profil eşitleme eklendi';
+    if(versionLabel)versionLabel.textContent='EduPlan v'+APP_VERSION;const updateLabel=document.querySelector('#settingsUpdateLabel');if(updateLabel)updateLabel.textContent='Tüm butonları devre dışı bırakan JavaScript hatası düzeltildi';
 
     const eduFirebaseConfig={apiKey:'AIzaSyB0Wabu5KkPenTWRisA7cfXHzRsrXhMA4Y',authDomain:'eduplan-5e2ea.firebaseapp.com',projectId:'eduplan-5e2ea',storageBucket:'eduplan-5e2ea.firebasestorage.app',messagingSenderId:'882352363079',appId:'1:882352363079:web:0789a436757c6b06438362',measurementId:'G-3L02Q4L6TX'};
     let eduAuth=null,eduDb=null,eduUser=null,eduCloudTimer=null,eduCloudBusy=false;
@@ -460,7 +460,7 @@ const save=()=>{if(activeProfileId)localStorage.setItem(profileKey(STORE),JSON.s
     document.querySelectorAll('[data-ai-question]').forEach(b=>b.addEventListener('click',()=>{const question=b.dataset.aiQuestion;addAiMessage(question,'user');try{addAiMessage(answerAi(question),'bot')}catch(error){console.error('EduPlan AI yanıt hatası:',error);addAiMessage('Sorunu işlerken hata oluştu. Sayfayı yenileyip tekrar deneyebilirsin.','bot')}aiInput.focus()}));
     const welcomeEnter=document.querySelector("#welcomeEnter");const welcomeScreen=document.querySelector("#welcomeScreen");if(welcomeEnter&&welcomeScreen){welcomeEnter.addEventListener("click",()=>{welcomeEnter.disabled=true;welcomeScreen.hidden=true;welcomeScreen.style.display="none";welcomeScreen.setAttribute("aria-hidden","true");document.body.classList.add("app-started");if(!activeProfile){openProfileManager(true);document.querySelector("#profileOverlay").style.zIndex="1001";document.querySelector("#profileName").focus();}else{document.querySelector("#budgetView")?.scrollIntoView({behavior:"auto",block:"start"});}welcomeEnter.disabled=false;});}
     const monthNow=new Date();if(!monthInput.value)monthInput.value=`${monthNow.getFullYear()}-${String(monthNow.getMonth()+1).padStart(2,'0')}`;
-const raw=await response.text();let data={};try{data=JSON.parse(raw)}catch{}if(response.ok&&(data.success===true||data.success==='true')){hint.textContent='Servis önerini kabul etti. Teslim edildiğini doğrulamak için e-posta gelen kutunu ve spam klasörünü kontrol et.';document.querySelector('#feedbackText').value='';}else{console.error('EduPlan geri bildirim servis yanıtı:',response.status,raw);showMailFallback();}}catch(error){console.error('EduPlan geri bildirim gönderme hatası:',error);showMailFallback();}finally{button.disabled=false;button.textContent='Öneriyi gönder';}});document.querySelector('#settingsOpen').onclick=()=>document.querySelector('#settingsOverlay').classList.add('open');
+document.querySelector('#settingsOpen').onclick=()=>document.querySelector('#settingsOverlay').classList.add('open');
     document.querySelector('#settingsClose').onclick=()=>document.querySelector('#settingsOverlay').classList.remove('open');
     document.querySelector('#settingsOverlay').onclick=e=>{if(e.target.id==='settingsOverlay')e.currentTarget.classList.remove('open')};
     if(activeProfile){loadProfileData();updateProfileButton();applyTheme();render();renderSchedule();renderStudentTools();if(!settings.guideSeen)openGuide();}
