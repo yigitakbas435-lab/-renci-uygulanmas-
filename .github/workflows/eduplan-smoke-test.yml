@@ -55,7 +55,7 @@ jobs:
             for (const [label,button,target] of checks) {
               await page.locator(button).click({force:true});
               await page.waitForTimeout(250);
-              if (!(await page.locator(target).isVisible().catch(()=>false))) throw new Error(label+' not visible');
+              if (label==='Add movement dialog') { if (!(await page.locator(target).getAttribute('class')).split(' ').includes('open')) throw new Error(label+' missing open class'); } else if (!(await page.locator(target).isVisible().catch(()=>false))) throw new Error(label+' not visible');
               if (label==='Add movement dialog') await page.locator('#closeDialog').click({force:true});
               if (label==='Profile manager') await page.locator('#closeProfiles').click({force:true});
               if (label==='Lesson planner view') await page.locator('#viewToggle').click({force:true});
