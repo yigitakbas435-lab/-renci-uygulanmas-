@@ -308,9 +308,9 @@ body.planner-active [data-dashboard="transactions"],body.planner-active [data-da
   <button class="ai-launch" id="aiOpen" type="button" aria-label="Ders Asistanı sayfasını aç" title="Ders Asistanı sayfasına git">✦</button>
   <script>
     // Uygulama sürümünü tek noktadan yönet; ayarlar ve geri bildirim aynı sürümü gösterir.
-    const APP_VERSION='1.0.29';
+    const APP_VERSION='1.0.30';
     const versionLabel=document.querySelector('#settingsVersionLabel');
-    if(versionLabel)versionLabel.textContent='EduPlan v'+APP_VERSION;const updateLabel=document.querySelector('#settingsUpdateLabel');if(updateLabel)updateLabel.textContent='Ders Asistanı ayrı HTML sayfasına taşındı · Ana ekranda aşağıya eklenmez';
+    if(versionLabel)versionLabel.textContent='EduPlan v'+APP_VERSION;const updateLabel=document.querySelector('#settingsUpdateLabel');if(updateLabel)updateLabel.textContent='Üst menüden Ders Asistanı ayrı sayfasına geçiş eklendi';
 
     const STORE='butce-hesaplama-v1';
     const PLAN_STORE='butce-ders-plani-v1',PROFILE_STORE='butce-profiles-v1',ACTIVE_PROFILE_STORE='butce-active-profile-v1',days=[['mon','Pazartesi'],['tue','Salı'],['wed','Çarşamba'],['thu','Perşembe'],['fri','Cuma'],['sat','Cumartesi'],['sun','Pazar']];let lessons=[],lessonEditId=null,planMode='school';let profiles=[];try{const storedProfiles=JSON.parse(localStorage.getItem(PROFILE_STORE)||'[]');profiles=Array.isArray(storedProfiles)?storedProfiles.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'):[]}catch{profiles=[]}let activeProfileId='',activeProfile=null;try{activeProfileId=localStorage.getItem(ACTIVE_PROFILE_STORE)||''}catch{}activeProfile=profiles.find(p=>p.id===activeProfileId)||profiles[0]||null;if(activeProfile){activeProfileId=activeProfile.id;try{localStorage.setItem(ACTIVE_PROFILE_STORE,activeProfileId)}catch{}}
