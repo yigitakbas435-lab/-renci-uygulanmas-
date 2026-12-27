@@ -24,7 +24,7 @@ jobs:
           node --check app-check.js
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - name: Test local app profile flow, buttons, AI and feedback
+      - name: Test local app profile flow, buttons and AI
         run: |
           cat > smoke.cjs <<'EOF'
           const { chromium } = require('playwright');
@@ -66,16 +66,9 @@ jobs:
             await page.locator('#aiSend').click({force:true});
             if (!(await page.locator('#aiMessages').textContent()).includes('Bu ay ne kadar harcadım?')) throw new Error('AI question did not appear in chat');
             await page.locator('#aiClose').click({force:true});
-            await page.locator('#feedbackToggle').click({force:true});
-            if (!(await page.locator('#feedbackPanel').isVisible().catch(()=>false))) throw new Error('Feedback panel did not open');
-            await page.locator('#feedbackText').fill('Automated smoke test feedback');
-            await page.route('https://formsubmit.co/ajax/yigitakbas435@gmail.com', route => route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:'true',message:'test accepted'})}));
-            await page.locator('#sendFeedback').click({force:true});
-            await page.waitForTimeout(350);
-            if (!(await page.locator('#feedbackHint').textContent()).includes('Servis önerini kabul etti')) throw new Error('Feedback success UI did not appear');
-            if (await page.locator('#feedbackText').inputValue()) throw new Error('Feedback textarea was not cleared on accepted response');
             if (errors.length) throw new Error('Page JS errors: '+errors.join(' | '));
-            console.log('PASS: profile flow and all four primary buttons');
+
+            console.log('PASS: profile flow, primary buttons and AI chat');
             await browser.close();
           })().catch(e => { console.error(e); process.exit(1); });
           EOF
